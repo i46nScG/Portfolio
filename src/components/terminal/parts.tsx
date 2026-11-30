@@ -4,7 +4,7 @@ import { useTerminal } from "./context";
 export function Note({ children }: { children: ReactNode }) {
     return (
         <div className="space-y-1.5 py-0.5 font-mono text-xs">
-            <p className="font-sans leading-relaxed text-muted">{children}</p>
+            <p className="leading-relaxed text-muted">{children}</p>
         </div>
     );
 }

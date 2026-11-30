@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type Lenis from "lenis";
 import { sectionAliases, sectionIds } from "../data/site";
 
 export const sectionIndexForHash = (hash: string) => {
@@ -8,9 +9,8 @@ export const sectionIndexForHash = (hash: string) => {
 };
 
 const getCleanUrl = () => location.pathname + location.search;
-const behavior = (reduced: boolean) => (reduced ? "auto" : "smooth") as ScrollBehavior;
 
-export function useSectionNavigation(reduced: boolean) {
+export function useSectionNavigation(reduced: boolean, lenis?: Lenis) {
     const [activeIndex, setActiveIndex] = useState(0);
 
     useEffect(() => {
@@ -36,10 +36,19 @@ export function useSectionNavigation(reduced: boolean) {
             setActiveIndex(current);
         };
 
+        const scrollToSection = (section: HTMLElement | null, immediate = reduced) => {
+            if (!section) return;
+            if (lenis) {
+                lenis.scrollTo(section, { immediate });
+            } else {
+                section.scrollIntoView({ behavior: immediate ? "auto" : "smooth" });
+            }
+        };
+
         const goTo = (index: number) => {
             current = index;
             update();
-            sections[index]?.scrollIntoView({ behavior: behavior(reduced) });
+            scrollToSection(sections[index]);
         };
 
         const onClick = (event: MouseEvent) => {
@@ -91,9 +100,7 @@ export function useSectionNavigation(reduced: boolean) {
 
         let raf = 0;
         if (current > 0) {
-            raf = requestAnimationFrame(() =>
-                sections[current]?.scrollIntoView({ behavior: "instant" as ScrollBehavior }),
-            );
+            raf = requestAnimationFrame(() => scrollToSection(sections[current], true));
         }
 
         return () => {
@@ -104,7 +111,7 @@ export function useSectionNavigation(reduced: boolean) {
             removeEventListener("popstate", onPopState);
             removeEventListener("hashchange", onHashChange);
         };
-    }, [reduced]);
+    }, [lenis, reduced]);
 
     return activeIndex;
 }

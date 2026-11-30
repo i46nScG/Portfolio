@@ -1,8 +1,8 @@
 import { useReducedMotion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { ReadyContext, useSiteReadyState } from "./hooks/useSiteReady";
 import { ThemeProvider } from "./hooks/useTheme";
 import { useSectionNavigation } from "./hooks/useSectionNavigation";
-import { CursorGlow } from "./components/CursorGlow";
 import { Header } from "./components/Header";
 import { Loader } from "./components/Loader";
 import { ScrollProgress } from "./components/ScrollProgress";
@@ -16,12 +16,12 @@ import { TooltipProvider } from "./components/ui/Tip";
 
 function Site() {
     const reduced = !!useReducedMotion();
-    const activeIndex = useSectionNavigation(reduced);
+    const lenis = useLenis();
+    const activeIndex = useSectionNavigation(reduced, lenis);
 
     return (
         <>
             <ScrollProgress />
-            <CursorGlow />
             <Header activeIndex={activeIndex} />
             <main id="top" className="relative z-10 w-full max-w-full overflow-x-hidden">
                 <Hero />

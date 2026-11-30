@@ -39,11 +39,11 @@ const helpRows: [string, string][] = [
 export const commands: Record<string, CommandBuilder> = {
     about: () => (
         <div className="space-y-1.5 py-0.5 font-mono text-xs">
-            <p className="font-sans leading-relaxed text-muted">
+            <p className="leading-relaxed text-muted">
                 Self-taught developer from Indonesia specializing in Discord bot ecosystems and web
                 tools. Coding since middle school starting with JavaScript & Discord.js.
             </p>
-            <p className="font-sans leading-relaxed text-muted">
+            <p className="leading-relaxed text-muted">
                 Founder & sole developer of{" "}
                 <span className="font-medium text-ink">Harmony Hub</span>, designing custom Discord
                 automations and edge infrastructure. Seeking a first professional engineering role.

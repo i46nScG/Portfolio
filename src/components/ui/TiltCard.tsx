@@ -22,8 +22,6 @@ export function TiltCard({ className, children, ...rest }: ComponentProps<typeof
         const y = e.clientY - b.top;
         px.set(x / b.width);
         py.set(y / b.height);
-        ref.current.style.setProperty("--gx", `${x}px`);
-        ref.current.style.setProperty("--gy", `${y}px`);
     };
 
     const onPointerLeave = () => {

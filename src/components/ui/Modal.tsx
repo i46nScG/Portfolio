@@ -36,6 +36,7 @@ export function Modal({
                         <div className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center p-4">
                             <Dialog.Content asChild forceMount>
                                 <motion.div
+                                    data-lenis-prevent
                                     className={`pointer-events-auto relative max-h-[88svh] w-full ${size} overflow-y-auto rounded-2xl border border-line bg-surface p-5 shadow-2xl shadow-accent/10 sm:p-7`}
                                     initial={{ opacity: 0, y: 18, scale: 0.97 }}
                                     animate={{ opacity: 1, y: 0, scale: 1 }}

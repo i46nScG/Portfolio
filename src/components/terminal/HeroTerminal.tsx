@@ -167,7 +167,8 @@ export function HeroTerminal() {
                         <div
                             ref={outRef}
                             aria-live="polite"
-                            className="h-64 space-y-2 overflow-y-auto p-4 font-mono text-sm leading-relaxed"
+                            data-lenis-prevent
+                            className="terminal-output h-64 space-y-2 overflow-y-auto p-4 font-mono text-sm leading-relaxed"
                         >
                             <AnimatePresence initial={false}>
                                 {lines.map((line) => (
