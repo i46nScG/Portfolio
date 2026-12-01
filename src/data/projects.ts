@@ -11,6 +11,7 @@ export interface Project {
     status: string;
     type: ProjectType;
     tag: string;
+    tags: string[];
     url: string;
     desc: string;
     proof: string;
@@ -27,6 +28,7 @@ export const projects: Project[] = [
         status: "side focus",
         type: "bots",
         tag: "Discord Bot",
+        tags: ["Harmony Hub", "Discord.js", "Node.js"],
         url: "https://github.com/i46nScG/Leteshia",
         desc: "Specialized operations and administrative bot engineered exclusively for the Harmony Hub community.",
         proof: "Overcame role-hierarchy race conditions by structuring atomic permission checks and custom ticket dispatch routines, automating server management without third-party bot dependencies.",
@@ -43,6 +45,7 @@ export const projects: Project[] = [
         status: "current focus",
         type: "bots",
         tag: "Serverless Bot",
+        tags: ["Cloudflare", "Workers", "HTTP"],
         url: "https://github.com/i46nScG/Reine",
         desc: "Lightweight, serverless Discord bot running natively on Cloudflare Workers using raw HTTP Interactions.",
         proof: "Replaced persistent WebSocket connections with cryptographic Ed25519 signature verification at the edge. Achieved sub-20ms interaction latency with zero idle server cost and no cold starts.",
@@ -59,6 +62,7 @@ export const projects: Project[] = [
         status: "completed",
         type: "web",
         tag: "Web Tool",
+        tags: ["Privacy", "Offline", "Local-First"],
         url: "https://github.com/i46nScG/Little-Notes",
         desc: "Minimalist, local-first note application prioritizing privacy, zero telemetry, and instant responsiveness.",
         proof: "Built around client-side local persistence without external tracking or servers. Delivers 0ms offline interaction speed with reactive DOM state updates written in pure TypeScript.",
@@ -77,6 +81,7 @@ export const projects: Project[] = [
         status: "completed",
         type: "web",
         tag: "Web Tool",
+        tags: ["Security", "Web Crypto", "Password"],
         url: "https://github.com/i46nScG/Password",
         desc: "Fast, client-side password generator delivering cryptographically secure randomized credentials.",
         proof: "Engineered with the Web Crypto API (crypto.getRandomValues) for unbiased entropy. Operates entirely offline with configurable character sets, length parameters, and instant clipboard export.",

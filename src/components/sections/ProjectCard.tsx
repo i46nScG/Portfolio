@@ -62,36 +62,38 @@ export function ProofBlock({ project }: { project: Project }) {
 }
 
 export function ProjectHeader({ project }: { project: Project }) {
-    const isBot = project.type === "bots";
     return (
-        <div className="flex min-w-0 items-center justify-between gap-2 border-b border-line/60 pb-3">
-            <div className="flex min-w-0 flex-1 items-center gap-2">
-                <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg border border-line bg-bg font-mono text-xs font-bold text-ink">
+        <div className="flex min-w-0 items-center justify-between gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-3">
+                <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-line bg-bg font-mono text-sm font-bold text-ink">
                     {project.name.slice(0, 2).toUpperCase()}
                 </div>
-                <div className="flex min-w-0 items-center gap-1.5">
-                    <h3 className="truncate font-display text-base font-bold text-ink">
-                        {project.name}
-                    </h3>
-                    {isBot ? (
-                        <span className="shrink-0 rounded bg-ink px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-bg">
-                            APP
-                        </span>
-                    ) : (
-                        <span className="shrink-0 rounded border border-line bg-bg px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-wider text-muted">
-                            WEB
-                        </span>
-                    )}
-                </div>
-                <span className="hidden truncate font-mono text-[11px] text-muted/70 sm:inline">
-                    {project.status}
-                </span>
+                <h3 className="truncate font-display text-lg font-bold tracking-tight text-ink">
+                    {project.name}
+                </h3>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line/80 bg-bg/50 px-2.5 py-0.5 font-mono text-xs text-muted">
+            <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-line/80 bg-bg/60 px-3 py-1 font-mono text-xs text-muted">
                 <span className="h-1.5 w-1.5 rounded-full bg-soft" />
                 {project.lang}
             </span>
         </div>
+    );
+}
+
+function GitHubIcon() {
+    return (
+        <svg
+            className="h-4 w-4 shrink-0"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+        >
+            <path
+                fillRule="evenodd"
+                clipRule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+            />
+        </svg>
     );
 }
 
@@ -101,12 +103,9 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project, onOpen }: ProjectCardProps) {
-    const isBot = project.type === "bots";
-    const previewUrl = previewUrlOf(project);
-
     return (
         <TiltCard
-            className="card relative flex h-full w-full min-w-0 max-w-full cursor-pointer flex-col justify-between rounded-2xl border border-line bg-surface p-4 sm:p-6"
+            className="card relative flex h-full w-full min-w-0 max-w-full cursor-pointer flex-col justify-between rounded-2xl border border-line bg-surface p-5 sm:p-6"
             onClick={(e) => {
                 // Links and buttons inside the card keep their own behavior.
                 if ((e.target as HTMLElement).closest("a, button")) return;
@@ -116,81 +115,46 @@ export function ProjectCard({ project, onOpen }: ProjectCardProps) {
             <div className="min-w-0">
                 <ProjectHeader project={project} />
 
-                {isBot ? (
-                    <div className="mt-4 min-w-0 max-w-full space-y-3 rounded-l-sm rounded-r-xl border border-l-[3.5px] border-line/70 border-l-ink bg-bg/40 p-3.5 sm:p-4">
-                        <div className="flex min-w-0 items-center gap-1.5 font-mono text-xs text-muted">
-                            <span className="font-semibold text-accent">/</span>
-                            <span className="truncate font-semibold text-ink">
-                                {project.name.toLowerCase()}
-                            </span>
-                            <span className="shrink-0 text-muted/60">— overview</span>
-                        </div>
-                        <p className="break-words text-sm font-medium leading-relaxed text-ink">
-                            {project.desc}
-                        </p>
-                        <ProofBlock project={project} />
-                        <ProjectMetaGrid project={project} />
-                        <div className="flex min-w-0 items-center justify-between gap-2 border-t border-line/50 pt-2 font-mono text-[11px] text-muted">
-                            <span className="min-w-0 truncate" title={project.footer}>
-                                {project.footer}
-                            </span>
-                            <span className="shrink-0 text-[10px]">Verified</span>
-                        </div>
-                    </div>
-                ) : (
-                    <div className="mt-4 min-w-0 max-w-full space-y-3 rounded-xl border border-line/70 bg-bg/40 p-3.5 sm:p-4">
-                        <div className="flex min-w-0 items-center justify-between gap-2 rounded-lg border border-line/60 bg-surface/90 px-3 py-1.5 font-mono text-xs text-muted">
-                            <div className="flex min-w-0 flex-1 items-center gap-2">
-                                <span className="h-2 w-2 shrink-0 rounded-full bg-soft" />
-                                <span className="min-w-0 truncate text-ink">{previewUrl}</span>
-                            </div>
-                            <a
-                                href={previewUrl}
-                                target="_blank"
-                                rel="noopener"
-                                className="ml-2 shrink-0 text-[10px] text-muted hover:text-accent hover:underline"
-                            >
-                                {project.previewBadge || "client-only"}
-                            </a>
-                        </div>
-                        <p className="break-words text-sm font-medium leading-relaxed text-ink">
-                            {project.desc}
-                        </p>
-                        <ProofBlock project={project} />
-                        <ProjectMetaGrid project={project} />
-                        <div className="flex min-w-0 items-center justify-between gap-2 border-t border-line/50 pt-2 font-mono text-[11px] text-muted">
-                            <span className="min-w-0 truncate" title={project.footer}>
-                                {project.footer}
-                            </span>
-                            <span className="shrink-0 text-[10px]">Zero Telemetry</span>
-                        </div>
-                    </div>
-                )}
+                <p className="mt-4 break-words text-sm leading-relaxed text-muted">
+                    {project.desc}
+                </p>
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                    {project.tags.map((tag) => (
+                        <span
+                            key={tag}
+                            className="rounded-full border border-line/80 bg-bg/60 px-3 py-1 font-mono text-xs text-muted"
+                        >
+                            {tag}
+                        </span>
+                    ))}
+                </div>
             </div>
 
-            <div className="mt-5 flex min-w-0 flex-wrap items-center justify-between gap-2 border-t border-line/50 pt-3">
-                <div className="flex items-center gap-4">
-                    <a
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener"
-                        className="card-link inline-flex shrink-0 items-center gap-1.5 font-mono text-xs font-semibold text-accent underline-offset-4 hover:underline"
+            <div className="mt-5 flex min-w-0 items-center justify-between gap-2 border-t border-line/50 pt-4">
+                <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener"
+                    className="group/link inline-flex shrink-0 items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-ink"
+                >
+                    <GitHubIcon />
+                    <span>View Project</span>
+                    <span
+                        aria-hidden="true"
+                        className="inline-block transition-transform duration-200 group-hover/link:translate-x-1"
                     >
-                        <span>Inspect Source</span>
-                        <span aria-hidden="true">↗</span>
-                    </a>
-                    <button
-                        type="button"
-                        onClick={() => onOpen(project)}
-                        aria-label={`Open details for ${project.name}`}
-                        className="shrink-0 font-mono text-xs font-semibold text-muted underline-offset-4 transition hover:text-ink hover:underline"
-                    >
-                        Details
-                    </button>
-                </div>
-                <span className="min-w-0 truncate font-mono text-[11px] text-muted/70">
-                    github.com/{repoSlug(project.url)}
-                </span>
+                        →
+                    </span>
+                </a>
+                <button
+                    type="button"
+                    onClick={() => onOpen(project)}
+                    aria-label={`Open details for ${project.name}`}
+                    className="shrink-0 font-mono text-xs text-muted/70 transition-colors hover:text-ink"
+                >
+                    Details
+                </button>
             </div>
         </TiltCard>
     );
