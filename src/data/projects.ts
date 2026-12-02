@@ -30,8 +30,8 @@ export const projects: Project[] = [
         tag: "Discord Bot",
         tags: ["Harmony Hub", "Discord.js", "Node.js"],
         url: "https://github.com/i46nScG/Leteshia",
-        desc: "Specialized operations and administrative bot engineered exclusively for the Harmony Hub community.",
-        proof: "Overcame role-hierarchy race conditions by structuring atomic permission checks and custom ticket dispatch routines, automating server management without third-party bot dependencies.",
+        desc: "Custom admin and utility bot built specifically for the Harmony Hub Discord server.",
+        proof: "Handles role-hierarchy edge cases, permission checks, and ticket flows cleanly without relying on a bunch of third-party bots.",
         meta: [
             { label: "Guild Target", value: "Harmony Hub" },
             { label: "Engine", value: "Discord.js" },
@@ -47,8 +47,8 @@ export const projects: Project[] = [
         tag: "Serverless Bot",
         tags: ["Cloudflare", "Workers", "HTTP"],
         url: "https://github.com/i46nScG/Reine",
-        desc: "Lightweight, serverless Discord bot running natively on Cloudflare Workers using raw HTTP Interactions.",
-        proof: "Replaced persistent WebSocket connections with cryptographic Ed25519 signature verification at the edge. Achieved sub-20ms interaction latency with zero idle server cost and no cold starts.",
+        desc: "Lightweight serverless Discord bot running on Cloudflare Workers with raw HTTP Interactions.",
+        proof: "Uses Ed25519 signature verification at the edge instead of keeping a WebSocket open—fast replies, zero idle server cost, and no cold starts.",
         meta: [
             { label: "Platform", value: "Cloudflare Workers" },
             { label: "Protocol", value: "HTTP Interactions" },
@@ -64,8 +64,8 @@ export const projects: Project[] = [
         tag: "Web Tool",
         tags: ["Privacy", "Offline", "Local-First"],
         url: "https://github.com/i46nScG/Little-Notes",
-        desc: "Minimalist, local-first note application prioritizing privacy, zero telemetry, and instant responsiveness.",
-        proof: "Built around client-side local persistence without external tracking or servers. Delivers 0ms offline interaction speed with reactive DOM state updates written in pure TypeScript.",
+        desc: "Simple local-first notes app with zero tracking, no accounts, and instant offline load.",
+        proof: "Everything stays in your browser's local storage with zero external calls—just open the tab and write in pure TypeScript.",
         meta: [
             { label: "Storage", value: "Local Persistence" },
             { label: "Privacy", value: "100% Client-Side" },
@@ -83,8 +83,8 @@ export const projects: Project[] = [
         tag: "Web Tool",
         tags: ["Security", "Web Crypto", "Password"],
         url: "https://github.com/i46nScG/Password",
-        desc: "Fast, client-side password generator delivering cryptographically secure randomized credentials.",
-        proof: "Engineered with the Web Crypto API (crypto.getRandomValues) for unbiased entropy. Operates entirely offline with configurable character sets, length parameters, and instant clipboard export.",
+        desc: "Quick client-side password generator using the browser's Web Crypto API.",
+        proof: "Uses crypto.getRandomValues for real randomness, works completely offline, and lets you tweak length and character sets with one-click copy.",
         meta: [
             { label: "Entropy", value: "Web Crypto API" },
             { label: "Security", value: "Zero Network Calls" },

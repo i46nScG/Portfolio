@@ -9,7 +9,7 @@ import {
     type ReactNode,
 } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { useTheme } from "../../hooks/useTheme";
+import { themeList, useTheme, type ThemeName } from "../../hooks/useTheme";
 import { Rise } from "../ui/Motion";
 import { clearingCommands, commands } from "./commands";
 import { TerminalContext } from "./context";
@@ -24,7 +24,7 @@ interface TerminalLine {
 const chips = ["help", "about", "clear", "stack", "contact", "theme"];
 
 export function HeroTerminal() {
-    const { toggle: toggleTheme } = useTheme();
+    const { setTheme, toggle: toggleTheme } = useTheme();
     const reduced = useReducedMotion();
 
     const nextId = useRef(1);
@@ -43,10 +43,18 @@ export function HeroTerminal() {
 
     const run = useCallback(
         (raw: string) => {
-            const name = raw.trim().replace(/^\//, "").toLowerCase();
-            if (!name) return;
+            const trimmed = raw.trim();
+            if (!trimmed) return;
 
-            if (history.current[history.current.length - 1] !== name) history.current.push(name);
+            const normalized = trimmed.replace(/^\//, "");
+            const [head, ...rest] = normalized.split(/\s+/);
+            const name = head.toLowerCase();
+            const args = rest.join(" ");
+            const displayCmd = args ? `${name} ${args}` : name;
+
+            if (history.current[history.current.length - 1] !== displayCmd) {
+                history.current.push(displayCmd);
+            }
             historyIndex.current = history.current.length;
 
             const id = () => nextId.current++;
@@ -57,14 +65,22 @@ export function HeroTerminal() {
             }
 
             const build = commands[name];
-            const output = build ? build({ toggleTheme }) : <UnknownCommand name={name} />;
+            const switchTheme = (target?: string): ThemeName => {
+                const match = themeList.find((t) => t.id === target?.toLowerCase());
+                return match ? setTheme(match.id) : toggleTheme();
+            };
+            const output = build ? (
+                build({ toggleTheme: switchTheme, args })
+            ) : (
+                <UnknownCommand name={name} />
+            );
             setLines((prev) => [
                 ...prev,
-                { id: id(), kind: "echo", content: name },
+                { id: id(), kind: "echo", content: displayCmd },
                 { id: id(), kind: "output", content: output },
             ]);
         },
-        [toggleTheme],
+        [setTheme, toggleTheme],
     );
 
     const terminal = useMemo(() => ({ run }), [run]);

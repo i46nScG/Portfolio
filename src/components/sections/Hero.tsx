@@ -19,7 +19,7 @@ export function Hero() {
                         <span className="status-dot" />
                         <span>INDONESIA</span>
                         <span className="status-divider">/</span>
-                        <span>OPEN TO OPPORTUNITIES</span>
+                        <span>BUILDING FOR FUN</span>
                     </Rise>
                     <Rise
                         as="h1"
@@ -41,9 +41,8 @@ export function Hero() {
                         delay={0.35}
                         className="mt-6 max-w-lg text-lg leading-relaxed text-muted"
                     >
-                        Developer from Indonesia making Discord bots and web tools. I started with
-                        JavaScript in middle school, and I'm now looking for my first professional
-                        role.
+                        Just a dev from Indonesia making Discord bots and small web tools. Started
+                        messing around with JavaScript in middle school and never really stopped.
                     </Rise>
                     <Rise delay={0.5} className="mt-8 flex flex-wrap gap-3">
                         <a

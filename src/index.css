@@ -21,6 +21,24 @@
         --accent: 244 244 245;
         --soft: 161 161 170;
     }
+    .theme-terminal {
+        --bg: 7 12 9;
+        --surface: 13 22 16;
+        --ink: 212 245 221;
+        --muted: 118 175 134;
+        --line: 30 61 40;
+        --accent: 74 222 128;
+        --soft: 134 239 172;
+    }
+    .theme-midnight {
+        --bg: 10 14 26;
+        --surface: 18 24 41;
+        --ink: 226 232 248;
+        --muted: 142 156 189;
+        --line: 39 50 82;
+        --accent: 129 140 248;
+        --soft: 165 180 252;
+    }
     html {
         height: 100%;
         scroll-padding-top: 0;

@@ -62,11 +62,11 @@ export function Contact() {
         <section id="contact" className="page-section contact-section px-5 py-24">
             <Reveal className="contact-card mx-auto w-full max-w-3xl rounded-3xl border border-line bg-surface p-6 text-center sm:p-14">
                 <h2 className="font-display text-4xl font-bold tracking-tight sm:text-5xl">
-                    Let's work together
+                    Say hi
                 </h2>
                 <p className="mx-auto mt-4 max-w-md text-lg text-muted">
-                    Looking for a developer, or a custom bot for your server? Send an email, or just
-                    join my Discord server.
+                    Want to chat about bots, code, or random stuff? Drop an email or hang out in my
+                    Discord server.
                 </p>
                 <div className="mt-8 flex flex-wrap justify-center gap-3">
                     <a
