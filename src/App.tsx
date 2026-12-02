@@ -1,6 +1,6 @@
-import { useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { useLenis } from "lenis/react";
-import { ReadyContext, useSiteReadyState } from "./hooks/useSiteReady";
+import { ReadyContext, useSiteReady, useSiteReadyState } from "./hooks/useSiteReady";
 import { ThemeProvider } from "./hooks/useTheme";
 import { useSectionNavigation } from "./hooks/useSectionNavigation";
 import { Header } from "./components/Header";
@@ -16,11 +16,16 @@ import { TooltipProvider } from "./components/ui/Tip";
 
 function Site() {
     const reduced = !!useReducedMotion();
+    const ready = useSiteReady();
     const lenis = useLenis();
     const activeIndex = useSectionNavigation(reduced, lenis);
 
     return (
-        <>
+        <motion.div
+            initial={reduced ? false : { opacity: 0 }}
+            animate={ready ? { opacity: 1 } : { opacity: 0 }}
+            transition={reduced ? { duration: 0 } : { duration: 0.65, ease: "easeOut" }}
+        >
             <ScrollProgress />
             <Header activeIndex={activeIndex} />
             <main id="top" className="relative z-10 w-full max-w-full overflow-x-hidden">
@@ -31,7 +36,7 @@ function Site() {
                 <Showcase />
                 <Contact />
             </main>
-        </>
+        </motion.div>
     );
 }
 
